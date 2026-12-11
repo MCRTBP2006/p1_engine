@@ -47,6 +47,10 @@ while running:
     if ball_x + ball_radius >= screen_width:
         ball_x = screen_width - ball_radius
         ball_xvel = -ball_xvel * bounce_retention
+    #wall_l collision
+    if ball_x - ball_radius <= 0:
+        ball_x = 0 + ball_radius
+        ball_xvel = -ball_xvel * bounce_retention
 
     screen.fill(bg)
     pygame.draw.circle(screen, white, (ball_x, ball_y), ball_radius)
