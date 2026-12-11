@@ -10,20 +10,56 @@ pygame.display.set_caption("p1 engine")
 clock = pygame.time.Clock()
 
 #constants
-gravity = 0.1
-bounce_retention = 0.75
-impulse_strength = 5
+Gravity = 0.1
+Bounce_retention = 0.75
+Impulse_strength = 5
+Ball_radius = 25
 
-#object attributes
-ball_y = screen_height / 2 # replace both with mouse pos later
-ball_x = screen_width / 2
-ball_yvel = 0
-ball_xvel = 0
-ball_radius = 25
+#objects
+class Ball:
+    def __init__(self, x, y, radius):
+        self.x = x
+        self.y = y
+        self.xvel = 0
+        self.yvel = 0
+        self.radius = radius
+        self.gravity = Gravity
+        self.bounce_retention = Bounce_retention
+        self.impulse_strength = Impulse_strength
+    def update(self):
+        self.yvel += self.gravity
+        self.x += self.xvel
+        self.y += self.yvel
+    def draw(self, screen):
+        pygame.draw.circle(screen, white, (self.x, self.y), self.radius)
+    def check_collisions(self, screen_width, screen_height):
+        #floor collision
+        if self.y + self.radius >= screen_height:
+            self.y = screen_height - self.radius
+            self.yvel = -self.yvel * self.bounce_retention
+        #ceiling collision
+        if self.y - self.radius <= 0:
+            self.y = 0 + self.radius
+            self.yvel = -self.yvel * self.bounce_retention
+        #wall_r collision
+        if self.x + self.radius >= screen_width:
+            self.x = screen_width - self.radius
+            self.xvel = -self.xvel * self.bounce_retention
+        #wall_l collision
+        if self.x - self.radius <= 0:
+            self.x = 0 + self.radius
+            self.xvel = -self.xvel * self.bounce_retention
+    def apply_impulse(self, x, y):
+        self.xvel += x
+        self.yvel += y
+
 
 #colors
 white = (255, 255, 255)
 bg = (45, 45, 45)
+
+#objects maternity ward
+ball = Ball(screen_width/2, screen_height/2, Ball_radius)
 
 running = True
 while running:
@@ -34,37 +70,19 @@ while running:
         
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_d: # rightwards x impulse
-                ball_xvel += impulse_strength
+                ball.apply_impulse(Impulse_strength, 0)
             if event.key == pygame.K_a: # leftwards x impulse
-                ball_xvel -= impulse_strength
+                ball.apply_impulse(-Impulse_strength, 0)
             if event.key == pygame.K_s: # downwards y impulse
-                ball_yvel += impulse_strength
-            if event.key == pygame.K_w: # upwards x impulse
-                ball_yvel -= impulse_strength
+                ball.apply_impulse(0, Impulse_strength)
+            if event.key == pygame.K_w: # upwards y impulse
+                ball.apply_impulse(0, -Impulse_strength)
 
-    ball_yvel += gravity
-    ball_y += ball_yvel
-    ball_x += ball_xvel
-
-    #floor collision
-    if ball_y + ball_radius >= screen_height:
-        ball_y = screen_height - ball_radius
-        ball_yvel = -ball_yvel * bounce_retention
-    #ceiling collision
-    if ball_y - ball_radius <= 0:
-        ball_y = 0 + ball_radius
-        ball_yvel = -ball_yvel * bounce_retention
-    #wall_r collision
-    if ball_x + ball_radius >= screen_width:
-        ball_x = screen_width - ball_radius
-        ball_xvel = -ball_xvel * bounce_retention
-    #wall_l collision
-    if ball_x - ball_radius <= 0:
-        ball_x = 0 + ball_radius
-        ball_xvel = -ball_xvel * bounce_retention
+    ball.update()
+    ball.check_collisions(screen_width, screen_height)
 
     screen.fill(bg)
-    pygame.draw.circle(screen, white, (ball_x, ball_y), ball_radius)
+    ball.draw(screen)
     pygame.display.flip()
 
 pygame.quit()
