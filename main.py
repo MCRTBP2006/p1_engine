@@ -11,10 +11,16 @@ clock = pygame.time.Clock()
 
 #constants
 gravity = 0.1
+floor = screen_height
+ceiling = 0
+wall_right = screen_width
+wall_left = 0
 
 #object attributes
-ball_pos = pygame.Vector2(400, 300) # replace with mouse cursor pos later
+ball_y = screen_height / 2 # replace both with mouse pos later
+ball_x = screen_width / 2
 ball_yvel = 0
+ball_radius = 25
 
 #colors
 white = (255, 255, 255)
@@ -28,14 +34,14 @@ while running:
             running = False
 
     ball_yvel += gravity
-    ball_pos.y += ball_yvel
+    ball_y += ball_yvel
 
-    if ball_pos.y + 25 >= screen_height:
+    if ball_y + ball_radius >= floor:
         ball_yvel = 0
-        ball_pos.y = screen_height - 25
+        ball_y = screen_height - ball_radius
 
     screen.fill(bg)
-    pygame.draw.circle(screen, white, ball_pos, 25)
+    pygame.draw.circle(screen, white, (ball_x, ball_y), ball_radius)
     pygame.display.flip()
 
 pygame.quit()
