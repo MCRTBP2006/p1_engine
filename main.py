@@ -12,6 +12,7 @@ clock = pygame.time.Clock()
 #constants
 gravity = 0.1
 bounce_retention = 0.75
+impulse_strength = 5
 
 #object attributes
 ball_y = screen_height / 2 # replace both with mouse pos later
@@ -30,6 +31,16 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_d: # rightwards x impulse
+                ball_xvel += impulse_strength
+            if event.key == pygame.K_a: # leftwards x impulse
+                ball_xvel -= impulse_strength
+            if event.key == pygame.K_s: # downwards y impulse
+                ball_yvel += impulse_strength
+            if event.key == pygame.K_w: # upwards x impulse
+                ball_yvel -= impulse_strength
 
     ball_yvel += gravity
     ball_y += ball_yvel
