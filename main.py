@@ -11,6 +11,7 @@ clock = pygame.time.Clock()
 
 #constants
 gravity = 0.1
+bounce_retention = 0.75
 floor = screen_height
 ceiling = 0
 wall_right = screen_width
@@ -37,8 +38,8 @@ while running:
     ball_y += ball_yvel
 
     if ball_y + ball_radius >= floor:
-        ball_yvel = 0
         ball_y = screen_height - ball_radius
+        ball_yvel = -ball_yvel * bounce_retention
 
     screen.fill(bg)
     pygame.draw.circle(screen, white, (ball_x, ball_y), ball_radius)
