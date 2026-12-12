@@ -8,6 +8,7 @@ fps = 60
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("p1 engine")
 clock = pygame.time.Clock()
+font = pygame.font.Font("assets/AdwaitaMono-Regular.ttf", 20)
 
 #constants
 Gravity = 0.2
@@ -15,6 +16,10 @@ Bounce_retention = 0.75
 Impulse_strength = 5
 Ball_radius = 25
 Friction = 0.01
+
+#colors
+white = (255, 255, 255)
+bg = (45, 45, 45)
 
 #objects
 class Ball:
@@ -57,14 +62,12 @@ class Ball:
     def apply_friction(self, friction):
         if self.y + self.radius >= screen_height:
             self.xvel *= 1 - friction
-
-
-#colors
-white = (255, 255, 255)
-bg = (45, 45, 45)
+        if abs(self.xvel) < 0.1:
+            self.xvel = 0 
 
 #objects maternity ward
 ball = Ball(screen_width/2, screen_height/2, Ball_radius)
+balls = []
 
 running = True
 while running:
@@ -74,21 +77,33 @@ while running:
             running = False
         
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_d: # rightwards x impulse
-                ball.apply_impulse(Impulse_strength, 0)
-            if event.key == pygame.K_a: # leftwards x impulse
-                ball.apply_impulse(-Impulse_strength, 0)
-            if event.key == pygame.K_s: # downwards y impulse
-                ball.apply_impulse(0, Impulse_strength)
-            if event.key == pygame.K_w: # upwards y impulse
-                ball.apply_impulse(0, -Impulse_strength)
+            for ball in balls:
+                if event.key == pygame.K_d: # rightwards x impulse
+                    ball.apply_impulse(Impulse_strength, 0)
+                if event.key == pygame.K_a: # leftwards x impulse
+                    ball.apply_impulse(-Impulse_strength, 0)
+                if event.key == pygame.K_s: # downwards y impulse
+                    ball.apply_impulse(0, Impulse_strength)
+                if event.key == pygame.K_w: # upwards y impulse
+                    ball.apply_impulse(0, -Impulse_strength)
+            if event.key == pygame.K_SPACE:
+                newborn = Ball(screen_width/2, screen_height/2, Ball_radius)
+                balls.append(newborn)
 
-    ball.update()
-    ball.check_collisions()
-    ball.apply_friction(Friction)
+
+    #text actions
+    status_bar = font.render(f"{round(ball.xvel, 2)}, {round(ball.yvel, 2)}", True, white)
 
     screen.fill(bg)
-    ball.draw(screen)
+
+    #ball actions
+    for ball in balls:
+        ball.update()
+        ball.check_collisions()
+        ball.apply_friction(Friction)
+        ball.draw(screen)
+
+    screen.blit(status_bar, (10, 10))
     pygame.display.flip()
 
 pygame.quit()
