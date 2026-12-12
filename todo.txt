@@ -1,4 +1,4 @@
-spawn ball at mouse pos
-multiple balls
 number keys control constants
 constants values written in text
+multiple balls
+spawn ball at mouse pos

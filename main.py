@@ -10,10 +10,11 @@ pygame.display.set_caption("p1 engine")
 clock = pygame.time.Clock()
 
 #constants
-Gravity = 0.1
+Gravity = 0.2
 Bounce_retention = 0.75
 Impulse_strength = 5
 Ball_radius = 25
+Friction = 0.01
 
 #objects
 class Ball:
@@ -26,13 +27,14 @@ class Ball:
         self.gravity = Gravity
         self.bounce_retention = Bounce_retention
         self.impulse_strength = Impulse_strength
+        self.grounded = False
     def update(self):
         self.yvel += self.gravity
         self.x += self.xvel
         self.y += self.yvel
     def draw(self, screen):
         pygame.draw.circle(screen, white, (self.x, self.y), self.radius)
-    def check_collisions(self, screen_width, screen_height):
+    def check_collisions(self):
         #floor collision
         if self.y + self.radius >= screen_height:
             self.y = screen_height - self.radius
@@ -52,6 +54,9 @@ class Ball:
     def apply_impulse(self, x, y):
         self.xvel += x
         self.yvel += y
+    def apply_friction(self, friction):
+        if self.y + self.radius >= screen_height:
+            self.xvel *= 1 - friction
 
 
 #colors
@@ -79,7 +84,8 @@ while running:
                 ball.apply_impulse(0, -Impulse_strength)
 
     ball.update()
-    ball.check_collisions(screen_width, screen_height)
+    ball.check_collisions()
+    ball.apply_friction(Friction)
 
     screen.fill(bg)
     ball.draw(screen)
