@@ -12,6 +12,6 @@ __Note__: gravity and ball radius are tied to each ball individually, while rest
 ![alt text](https://raw.githubusercontent.com/MCRTBP2006/p1_engine/refs/heads/main/assets/demo.png "balls bouncing around, as they do")
 ## Installation
 This project requires [Pygame](https://pypi.org/project/pygame/) to run.\
-Clone this repository and run main.py after installing dependencies. If you are running a Linux machine, there is an executable in releases. 
+Clone this repository or download source and run main.py after installing dependencies. If you are running a Linux machine, there is an executable in releases. 
 ### AI Usage
 No AI usage was used in the creation of this project.
