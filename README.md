@@ -7,4 +7,4 @@ WASD : Apply impulse in direction\
 Left click : Spawn ball at mouse pointer\
 0 : Remove all balls\
 __Note__: gravity and ball radius are tied to each ball individually, while rest are global.
-
+![alt text](https://raw.githubusercontent.com/MCRTBP2006/p1_engine/refs/heads/main/assets/demo.png "balls bouncing around, as they do")
