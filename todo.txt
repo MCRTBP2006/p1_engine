@@ -1,3 +1,2 @@
-spawn ball at mouse pos
 ball collision
 mouse impulse or mouse control

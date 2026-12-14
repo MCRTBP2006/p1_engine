@@ -80,11 +80,42 @@ balls = []
 
 running = True
 while running:
+    mouse_x, mouse_y = pygame.mouse.get_pos()
     dt = clock.tick(fps) / 1000.0
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                newborn = Ball(mouse_x, mouse_y, Ball_radius)
+                balls.append(newborn)
+
+        if event.type == pygame.MOUSEWHEEL:
+            if event.y > 0: 
+                if selected_constant == Gravity:
+                    Gravity += 0.05
+                elif selected_constant == Bounce_retention:
+                    Bounce_retention += 0.05
+                elif selected_constant == Impulse_strength:
+                    Impulse_strength += 1
+                elif selected_constant == Friction:
+                    Friction += 0.01
+                elif selected_constant == Ball_radius:
+                    Ball_radius += 5
+            if event.y < 0:
+                if selected_constant == Gravity:
+                    Gravity -= 0.05
+                elif selected_constant == Bounce_retention:
+                    Bounce_retention -= 0.05
+                elif selected_constant == Impulse_strength:
+                    Impulse_strength -= 1
+                elif selected_constant == Friction:
+                    Friction -= 0.01
+                elif selected_constant == Ball_radius:
+                    Ball_radius -= 5
+
+
         if event.type == pygame.KEYDOWN:
             for ball in balls:
                 if event.key == pygame.K_d: # rightwards x impulse
@@ -95,9 +126,6 @@ while running:
                     ball.apply_impulse(0, Impulse_strength)
                 if event.key == pygame.K_w: # upwards y impulse
                     ball.apply_impulse(0, -Impulse_strength)
-            if event.key == pygame.K_SPACE:
-                newborn = Ball(screen_width/2, screen_height/2, Ball_radius)
-                balls.append(newborn)
             if event.key == pygame.K_1:
                 constant_pointer = 1
             if event.key == pygame.K_2:
