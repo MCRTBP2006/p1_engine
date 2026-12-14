@@ -1,2 +1,0 @@
-ball collision
-mouse impulse or mouse control
