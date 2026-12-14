@@ -1,0 +1,10 @@
+# P1 Engine
+P1 engine is a simple ball physics simulator made in Python using [Pygame](https://www.pygame.org/news). I made it so I could get a grasp of simple physics simulation for future projects, meaning it serves more as a tech demo.
+## Controls
+1-5 : Select constant to control\
+Scroll wheel up/down : Change constant value\
+WASD : Apply impulse in direction\
+Left click : Spawn ball at mouse pointer\
+0 : Remove all balls\
+__Note__: gravity and ball radius are tied to each ball individually, while rest are global.
+

@@ -1,4 +1,5 @@
 import pygame
+from math import hypot
 
 #init
 pygame.init()
@@ -91,6 +92,9 @@ while running:
                 newborn = Ball(mouse_x, mouse_y, Ball_radius)
                 balls.append(newborn)
 
+        if event.type == pygame.MOUSEBUTTONUP and event.button == 2:
+            dragging = False
+
         if event.type == pygame.MOUSEWHEEL:
             if event.y > 0: 
                 if selected_constant == Gravity:
@@ -158,7 +162,8 @@ while running:
                     Friction -= 0.01
                 elif selected_constant == Ball_radius:
                     Ball_radius -= 5
-                
+            if event.key == pygame.K_0:
+                balls.clear()
 
     match constant_pointer:
         case 1:
