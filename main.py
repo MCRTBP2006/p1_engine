@@ -14,8 +14,18 @@ font = pygame.font.Font("assets/AdwaitaMono-Regular.ttf", 20)
 Gravity = 0.2
 Bounce_retention = 0.75
 Impulse_strength = 5
-Ball_radius = 25
 Friction = 0.01
+Ball_radius = 25
+
+constant_pointer = 1
+
+constant_dict = {
+    1 : "gravity: ",
+    2 : "bounciness: ",
+    3 : "impulse force: ",
+    4 : "friction: ",
+    5 : "new ball size: "
+}
 
 #colors
 white = (255, 255, 255)
@@ -66,7 +76,6 @@ class Ball:
             self.xvel = 0 
 
 #objects maternity ward
-ball = Ball(screen_width/2, screen_height/2, Ball_radius)
 balls = []
 
 running = True
@@ -89,10 +98,54 @@ while running:
             if event.key == pygame.K_SPACE:
                 newborn = Ball(screen_width/2, screen_height/2, Ball_radius)
                 balls.append(newborn)
+            if event.key == pygame.K_1:
+                constant_pointer = 1
+            if event.key == pygame.K_2:
+                constant_pointer = 2
+            if event.key == pygame.K_3:
+                constant_pointer = 3
+            if event.key == pygame.K_4:
+                constant_pointer = 4
+            if event.key == pygame.K_5:
+                constant_pointer = 5
+            if event.key == pygame.K_UP:
+                if selected_constant == Gravity:
+                    Gravity += 0.05
+                elif selected_constant == Bounce_retention:
+                    Bounce_retention += 0.05
+                elif selected_constant == Impulse_strength:
+                    Impulse_strength += 1
+                elif selected_constant == Friction:
+                    Friction += 0.01
+                elif selected_constant == Ball_radius:
+                    Ball_radius += 5
+            if event.key == pygame.K_DOWN:
+                if selected_constant == Gravity:
+                    Gravity -= 0.05
+                elif selected_constant == Bounce_retention:
+                    Bounce_retention -= 0.05
+                elif selected_constant == Impulse_strength:
+                    Impulse_strength -= 1
+                elif selected_constant == Friction:
+                    Friction -= 0.01
+                elif selected_constant == Ball_radius:
+                    Ball_radius -= 5
+                
 
+    match constant_pointer:
+        case 1:
+            selected_constant = Gravity
+        case 2:
+            selected_constant = Bounce_retention
+        case 3:
+            selected_constant = Impulse_strength
+        case 4:
+            selected_constant = Friction
+        case 5:
+            selected_constant = Ball_radius
 
     #text actions
-    status_bar = font.render(f"{round(ball.xvel, 2)}, {round(ball.yvel, 2)}", True, white)
+    constant_bar = font.render(f"{constant_dict[constant_pointer]}{round(selected_constant, 2)}", True, white)
 
     screen.fill(bg)
 
@@ -103,7 +156,7 @@ while running:
         ball.apply_friction(Friction)
         ball.draw(screen)
 
-    screen.blit(status_bar, (10, 10))
+    screen.blit(constant_bar, (10, 10))
     pygame.display.flip()
 
 pygame.quit()
